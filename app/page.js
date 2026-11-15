@@ -1,6 +1,8 @@
 import Confetti from "./components/Confetti";
 
-export const dynamic = "force-dynamic";
+// Regenera a página em segundo plano (ISR) no máximo a cada 60s, em vez de
+// consultar a API do TabNews a cada requisição.
+export const revalidate = 60;
 
 const TABNEWS_URL = "https://www.tabnews.com.br";
 
@@ -8,7 +10,10 @@ async function getTotalContents() {
   try {
     const response = await fetch(
       `${TABNEWS_URL}/api/v1/contents?strategy=new&page=1&per_page=1`,
-      { cache: "no-store" },
+      {
+        next: { revalidate: 60 },
+        signal: AbortSignal.timeout(3000),
+      },
     );
     if (!response.ok) return null;
     const total = Number(response.headers.get("x-pagination-total-rows"));
