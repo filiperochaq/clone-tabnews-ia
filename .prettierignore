@@ -1,0 +1,6 @@
+# Ignore artifacts:
+build
+coverage
+
+# Skills de terceiros instaladas via skills-lock.json
+.agents
