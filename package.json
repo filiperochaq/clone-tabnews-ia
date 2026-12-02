@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "prepare": "husky"
+    "prepare": "husky",
+    "lint": "eslint . --max-warnings=0",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "next": "16.2.12",
